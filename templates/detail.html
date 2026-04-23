@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title_tr }} — Neyim Eksik?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --saffron: #e8a020;
+            --ember: #c94a1a;
+            --cream: #fdf6ec;
+            --dark: #1a120b;
+            --mid: #5c3d2e;
+            --soft: #f0e0c8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* ── NAV ── */
+        .top-nav {
+            background: var(--dark);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #b09070;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+        .back-btn:hover { color: var(--saffron); }
+        .nav-title {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 1.1rem;
+            margin-left: auto;
+        }
+        .nav-title span { color: var(--saffron); }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            height: 340px;
+            overflow: hidden;
+        }
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.75);
+        }
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 2.5rem;
+            background: linear-gradient(to top, rgba(26,18,11,0.9) 0%, transparent 100%);
+        }
+        .hero-category {
+            display: inline-block;
+            background: var(--saffron);
+            color: var(--dark);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 0.6rem;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: white;
+            line-height: 1.15;
+        }
+
+        /* ── CONTENT ── */
+        .content-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 5rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .content-wrapper { grid-template-columns: 1fr; }
+        }
+
+        /* ── INGREDIENTS ── */
+        .ingredients-card {
+            background: white;
+            border-radius: 18px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 20px rgba(26,18,11,0.07);
+            border: 1px solid var(--soft);
+            align-self: start;
+            position: sticky;
+            top: 1.5rem;
+        }
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--soft);
+        }
+        .ingredient-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ingredient-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .ingredient-list li::before {
+            content: '●';
+            color: var(--saffron);
+            font-size: 0.5rem;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        .ing-amount {
+            color: var(--ember);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .ing-name {
+            color: var(--mid);
+        }
+
+        /* ── INSTRUCTIONS ── */
+        .instructions-card {
+            background: white;
+            border-radius: 18px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 4px 20px rgba(26,18,11,0.07);
+            border: 1px solid var(--soft);
+        }
+        .instructions-text {
+            white-space: pre-line;
+            color: #3a2a1a;
+            font-size: 0.97rem;
+            line-height: 1.85;
+            font-weight: 300;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.78rem;
+            color: #b09070;
+            border-top: 1px solid var(--soft);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="/" class="back-btn">← Aramaya Dön</a>
+    <div class="nav-title">Neyim <span>Eksik?</span></div>
+</nav>
+
+<div class="hero">
+    <img src="{{ meal.strMealThumb }}" alt="{{ title_tr }}">
+    <div class="hero-overlay">
+        {% if category_tr %}
+        <div class="hero-category">{{ category_tr }}</div>
+        {% endif %}
+        <h1>{{ title_tr }}</h1>
+    </div>
+</div>
+
+<div class="content-wrapper">
+
+    <!-- Malzemeler (BUG FIX: now actually rendered) -->
+    <aside>
+        <div class="ingredients-card">
+            <div class="card-title">🧂 Malzemeler</div>
+            <ul class="ingredient-list">
+                {% for ing in ingredients %}
+                <li>
+                    {% if ing.amount %}
+                    <span class="ing-amount">{{ ing.amount }}</span>
+                    {% endif %}
+                    <span class="ing-name">{{ ing.name }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Tarif -->
+    <main>
+        <div class="instructions-card">
+            <div class="card-title">👨‍🍳 Hazırlanışı</div>
+            <div class="instructions-text">{{ instructions }}</div>
+        </div>
+    </main>
+
+</div>
+
+<footer>
+    Mutfak Asistanı · TheMealDB API ile çalışır
+</footer>
+
+</body>
+</html>
